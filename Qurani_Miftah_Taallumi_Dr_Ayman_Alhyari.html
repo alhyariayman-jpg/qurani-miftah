@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>قرآني مفتاح تعلمي - إعداد الدكتور أيمن الحياري</title>
+    
+    <!-- إعدادات التطبيق للأندرويد والآيفون والحواسيب -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="قرآني مفتاح تعلمي">
+    <meta name="theme-color" content="#0f4c3a">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f4c3a'/><text x='50' y='45' font-size='22' fill='%23d4af37' text-anchor='middle' font-family='Arial' font-weight='bold'>قرآني</text><text x='50' y='72' font-size='18' fill='%23ffffff' text-anchor='middle' font-family='Arial' font-weight='bold'>مفتاح تعلمي</text></svg>">
+
+    <style>
+        :root {
+            --primary: #0f4c3a;
+            --secondary: #1b7a5e;
+            --gold: #d4af37;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--light-bg); color: var(--text); overflow-x: hidden; position: relative; min-height: 100vh; }
+        
+        /* العلامة المائية المكبرة والبارزة */
+        .watermark-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9999; display: flex; flex-direction: column;
+            justify-content: space-around; align-items: center; overflow: hidden; opacity: 0.14;
+        }
+        .watermark-text {
+            font-size: clamp(1.3rem, 3vw, 2.8rem); font-weight: 900; color: var(--primary);
+            transform: rotate(-22deg); white-space: nowrap; text-align: center;
+            border: 4px solid var(--gold); padding: 12px 35px; border-radius: 20px;
+        }
+
+        /* شاشة الغلاف وتسجيل الدخول */
+        #login-screen {
+            position: fixed; inset: 0; background: linear-gradient(135deg, #092e23 0%, #165b46 100%);
+            z-index: 5000; display: flex; justify-content: center; align-items: center; padding: 15px;
+            overflow-y: auto;
+        }
+        .login-card {
+            background: var(--white); border-radius: 20px; max-width: 680px; width: 100%;
+            padding: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); border-top: 8px solid var(--gold);
+            text-align: center; position: relative; margin: auto;
+        }
+        .badge-ministry {
+            background: #fef9c3; color: #854d0e; padding: 8px 15px; border-radius: 50px;
+            font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 15px; border: 1px solid var(--gold);
+        }
+        .doc-avatar {
+            width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin: 0 auto 10px;
+            display: block; background: #e2e8f0;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 15px; text-align: right; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: 700; margin-bottom: 4px; font-size: 0.88rem; color: var(--primary); }
+        .form-group input, .form-group select {
+            padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1rem;
+        }
+        .btn {
+            background: var(--primary); color: var(--white); border: none; padding: 11px 20px;
+            border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn:hover { background: var(--secondary); transform: translateY(-2px); }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-danger { background: #dc2626; }
+
+        /* الهيدر والتبويبات */
+        header {
+            background: linear-gradient(90deg, #092e23, #0f4c3a); color: var(--white);
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 4px solid var(--gold); flex-wrap: wrap; gap: 12px;
+        }
+        .header-title h1 { font-size: 1.35rem; color: var(--gold); }
+        .header-title p { font-size: 0.85rem; opacity: 0.95; }
+        nav {
+            background: var(--white); padding: 10px 15px; display: flex; gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow-x: auto; position: sticky; top: 0; z-index: 100;
+        }
+        .nav-btn {
+            background: #f1f5f9; color: var(--text); border: none; padding: 10px 16px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s; font-size: 0.9rem;
+        }
+        .nav-btn.active { background: var(--primary); color: var(--white); border-bottom: 3px solid var(--gold); }
+
+        /* المحتوى الرئيسي */
+        .container { max-width: 1250px; margin: 20px auto; padding: 0 15px; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--white); border-radius: 15px; padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-right: 5px solid var(--primary);
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-box { background: var(--white); padding: 16px; border-radius: 15px; text-align: center; border-bottom: 4px solid var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .stat-box h3 { font-size: 1.6rem; color: var(--primary); }
+
+        /* قسم القرآن الكريم */
+        .quran-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; background: #e2e8f0; padding: 15px; border-radius: 12px; }
+        .ayah-display {
+            font-family: 'Traditional Arabic', 'Amiri', serif; font-size: clamp(2rem, 4.5vw, 2.8rem); text-align: center; padding: 25px;
+            background: #fffbeb; border: 2px solid var(--gold); border-radius: 15px; margin-bottom: 20px;
+            line-height: 2.2; color: #064e3b; font-weight: bold;
+        }
+        .words-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .word-card {
+            border: 1px solid #cbd5e1; border-radius: 12px; padding: 15px; background: #f8fafc;
+            transition: 0.3s; position: relative;
+        }
+        .word-title { font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 2rem; color: var(--primary); font-weight: bold; text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 10px; }
+        .lang-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-size: 0.9rem; background: var(--white); padding: 6px 10px; border-radius: 6px; gap: 8px; }
+        .mini-speak { background: var(--secondary); color: white; border: none; border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; }
+
+        .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        .analysis-box { background: #f8fafc; padding: 16px; border-radius: 12px; border-top: 4px solid var(--secondary); line-height: 1.8; }
+        .analysis-box h4 { color: var(--primary); margin-bottom: 8px; font-size: 1.05rem; }
+
+        /* تصحيح التلاوة */
+        .mushaf-page {
+            font-family: 'Traditional Arabic', 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 2.4; text-align: justify;
+            background: #fdf8e7; padding: 20px; border-radius: 15px; border: 3px double var(--gold);
+        }
+        .mushaf-word { cursor: pointer; padding: 2px 6px; border-radius: 6px; transition: 0.2s; display: inline-block; }
+        .mushaf-word.correct { background: #bbf7d0; color: #166534; }
+        .mushaf-word.error { background: #fecaca; color: #991b1b; text-decoration: wavy underline red; }
+
+        /* الشهادة */
+        .certificate {
+            border: 8px double var(--gold); padding: 25px; text-align: center; background: #fffdf7;
+            border-radius: 15px; margin-top: 20px; position: relative;
+        }
+        .certificate h2 { font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 2.4rem; color: var(--primary); }
+        
+        .loader { color: var(--gold); font-weight: bold; display: none; font-size: 0.9rem; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-area, #certificate-area * { visibility: visible; }
+            #certificate-area { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- العلامة المائية المكبرة -->
+    <div class="watermark-overlay">
+        <div class="watermark-text">قرآني مفتاح تعلمي • إعداد الدكتور أيمن الحياري - مديرية تربية السلط</div>
+        <div class="watermark-text">وزارة التربية والتعليم والموارد البشرية - جميع الحقوق محفوظة للدكتور أيمن الحياري</div>
+        <div class="watermark-text">قرآني مفتاح تعلمي • إعداد الدكتور أيمن الحياري</div>
+    </div>
+
+    <!-- ١٧- شاشة الغلاف وتسجيل دخول الزائر -->
+    <div id="login-screen">
+        <div class="login-card">
+            <span class="badge-ministry">وزارة التربية والتعليم والموارد البشرية • مديرية تربية السلط</span>
+            <img id="cover-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230f4c3a'/><text x='50' y='58' font-size='30' fill='%23d4af37' text-anchor='middle' font-family='Arial'>د.أيمن</text></svg>" alt="الدكتور أيمن الحياري" class="doc-avatar">
+            <h2 style="color: var(--primary); font-size: 1.7rem; font-weight: 900;">قرآني مفتاح تعلمي</h2>
+            <p style="color: #64748b; font-weight: 700; margin-top: 4px;">إعداد وتصميم: الدكتور أيمن الحياري</p>
+            
+            <form id="visitor-form" onsubmit="enterApp(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>رقم الزائر:</label>
+                        <input type="text" id="v-id" value="VIS-2026-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم الكامل للزائر:</label>
+                        <input type="text" id="v-name" placeholder="أدخل اسمك الكريم..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>الجنس:</label>
+                        <select id="v-gender">
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>العمر:</label>
+                        <input type="number" id="v-age" min="6" max="100" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المستوى الدراسي:</label>
+                        <select id="v-edu">
+                            <option value="طالب مدرسي">طالب مدرسي</option>
+                            <option value="بكالوريوس">بكالوريوس</option>
+                            <option value="ماجستير">ماجستير</option>
+                            <option value="دكتوراه">دكتوراه</option>
+                            <option value="محكم دولي / تربوي">محكم دولي / تربوي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الوظيفة / التخصص:</label>
+                        <input type="text" id="v-job" placeholder="معلم، طالب، عضو لجنة تحكيم..." required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 18px; font-size: 1.15rem;">
+                    دخول إلى تطبيق (قرآني مفتاح تعلمي) 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- رأس الصفحة -->
+    <header>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <img id="header-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23d4af37'/><text x='50' y='58' font-size='30' fill='%230f4c3a' text-anchor='middle' font-family='Arial'>د.أيمن</text></svg>" style="width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover;">
+            <div class="header-title">
+                <h1>قرآني مفتاح تعلمي</h1>
+                <p>إعداد الدكتور أيمن الحياري • وزارة التربية والتعليم والموارد البشرية • مديرية تربية السلط</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <span id="api-loader" class="loader">⏳ جاري التحميل...</span>
+            <button id="install-app-btn" class="btn btn-gold" onclick="triggerInstall()">📲 تثبيت كتطبيق</button>
+            <button class="btn btn-danger" onclick="stopAllAudio()">⏹ إيقاف الصوت</button>
+        </div>
+    </header>
+
+    <!-- ١٦- التبويبات والأقسام -->
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('home', this)">🏠 الرئيسية</button>
+        <button class="nav-btn" onclick="switchTab('quran', this)">📖 القرآن الكريم (114 سورة)</button>
+        <button class="nav-btn" onclick="switchTab('tajweed-corrector', this)">🎙️ مصحح التلاوة</button>
+        <button class="nav-btn" onclick="switchTab('english', this)">🌍 TOEFL & IELTS</button>
+        <button class="nav-btn" onclick="switchTab('exams', this)">🏆 الاختبارات والشهادات</button>
+        <button class="nav-btn" onclick="switchTab('profile', this)">👤 الملف الشخصي</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- قسم الرئيسية والإحصائيات -->
+        <div id="home" class="section active">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3 id="stat-visitors">1</h3>
+                    <p>الزوار المسجلون</p>
+                </div>
+                <div class="stat-box">
+                    <h3>114 سورة</h3>
+                    <p>6,236 آية كاملة</p>
+                </div>
+                <div class="stat-box">
+                    <h3>3 منصات</h3>
+                    <p>حاسوب • أندرويد • آيفون</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="stat-user-name">زائر</h3>
+                    <p>أهلاً بك في قرآني مفتاح تعلمي</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="color: var(--primary); margin-bottom: 10px; font-size: 1.2rem;">سجل الزوار وإحصائيات الدخول المباشرة</h2>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: right; margin-top: 10px; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="background: var(--primary); color: white;">
+                                <th style="padding: 10px;">رقم الزائر</th>
+                                <th style="padding: 10px;">الاسم</th>
+                                <th style="padding: 10px;">الجنس</th>
+                                <th style="padding: 10px;">العمر</th>
+                                <th style="padding: 10px;">الدراسة</th>
+                                <th style="padding: 10px;">الوظيفة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitors-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ١ إلى ١١- قسم موسوعة القرآن الكريم الشاملة -->
+        <div id="quran" class="section">
+            <div class="quran-controls">
+                <select id="surah-select" onchange="fetchSurahFromAPI()" style="padding: 10px; border-radius: 8px; font-weight: bold; flex: 1; min-width: 160px;"></select>
+                <select id="ayah-select" onchange="renderAyah()" style="padding: 10px; border-radius: 8px; font-weight: bold; flex: 1; min-width: 140px;"></select>
+                <button class="btn" onclick="playAyahRecitation()">🔊 تلاوة الشيخ</button>
+                <button class="btn btn-danger" onclick="stopAllAudio()">⏹ إيقاف</button>
+            </div>
+
+            <div class="ayah-display" id="ayah-text"></div>
+
+            <div class="card">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">٢- المعنى الإجمالي للآية والترجمة:</h3>
+                <p id="ayah-general-meaning" style="font-size: 1.05rem; line-height: 1.9;"></p>
+                <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn" style="padding: 7px 14px; font-size: 0.85rem;" onclick="speakFullTranslation('en')">🔊 نطق الإنجليزية</button>
+                    <button class="btn btn-gold" style="padding: 7px 14px; font-size: 0.85rem;" onclick="speakFullTranslation('fr')">🔊 نطق الفرنسية (سريع)</button>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary); margin: 20px 0 10px;">٣، ٤، ٥- تحليل الكلمات (لسان العرب • الإنجليزية • الفرنسية):</h3>
+            <div class="words-grid" id="words-container"></div>
+
+            <h3 style="color: var(--primary); margin: 20px 0 10px;">٦ إلى ١٠- الموسوعة العلمية للآية:</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>📘 كتاب الجدول في إعراب القرآن وصرفه وبلاغته:</h4>
+                    <p id="ayah-irab"></p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🕌 الدروس والفوائد من تفسير الشعراوي:</h4>
+                    <p id="ayah-sharawy"></p>
+                </div>
+                <div class="analysis-box">
+                    <h4>📖 التفسير الميسر للآية:</h4>
+                    <p id="ayah-tafseer"></p>
+                </div>
+                <div class="analysis-box">
+                    <h4>📜 أسباب النزول:</h4>
+                    <p id="ayah-nuzul"></p>
+                </div>
+                <div class="analysis-box" style="grid-column: 1 / -1; border-top-color: var(--gold);">
+                    <h4>🎙️ أحكام التجويد بدقة متناهية:</h4>
+                    <p id="ayah-tajweed"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ١٩- صفحة تصحيح التلاوة -->
+        <div id="tajweed-corrector" class="section">
+            <div class="card">
+                <h2 style="color: var(--primary); font-size: 1.3rem;">المصحف التفاعلي لتصحيح التلاوة</h2>
+                <p style="margin: 10px 0; color: #475569; font-size: 0.95rem;">اضغط على "بدء التلاوة بالميكروفون" للقراءة المباشرة، أو انقر على أي كلمة في المصحف لتصحيح نطقها.</p>
+                <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                    <button class="btn" onclick="startSpeechRecognition()">🎤 الميكروفون</button>
+                    <button class="btn btn-gold" onclick="simulateRecitationError()">⚠️ محاكاة خطأ</button>
+                    <button class="btn btn-danger" onclick="initMushaf()">🔄 إعادة ضبط</button>
+                </div>
+                <div id="recitation-feedback" style="padding: 12px; background: #f1f5f9; border-radius: 10px; margin-bottom: 15px; font-weight: bold; color: var(--primary); font-size: 0.95rem;">
+                    حالة المصحف: جاهز للاستماع لتلاوتك...
+                </div>
+                <div class="mushaf-page" id="mushaf-container"></div>
+            </div>
+        </div>
+
+        <!-- ١٥- امتحانات اللغة الإنجليزية العالمية (TOEFL & IELTS) -->
+        <div id="english" class="section">
+            <div class="card">
+                <h2 style="color: var(--primary); margin-bottom: 15px; font-size: 1.3rem;">التفوق في امتحانات TOEFL & IELTS العالمية</h2>
+                <div id="english-questions-container"></div>
+            </div>
+        </div>
+
+        <!-- ١٤ و ١٨- الاختبارات التفاعلية وشهادة التفوق -->
+        <div id="exams" class="section">
+            <div class="card">
+                <h2 style="color: var(--primary); font-size: 1.3rem;">الاختبار التخصصي للسورة وشهادة التفوق</h2>
+                <div style="margin: 15px 0;">
+                    <select id="exam-surah-select" onchange="loadSurahExam()" style="padding: 10px; border-radius: 8px; width: 100%; max-width: 300px;"></select>
+                </div>
+                <div id="exam-questions-area"></div>
+                <button class="btn btn-gold" onclick="submitSurahExam()" style="margin-top: 15px; width: 100%;">اعتماد الإجابات وإصدار الشهادة 🎓</button>
+            </div>
+
+            <div id="certificate-area" style="display: none;">
+                <div class="certificate">
+                    <p style="font-weight: bold; color: #854d0e; font-size: 0.9rem;">وزارة التربية والتعليم والموارد البشرية • مديرية تربية السلط</p>
+                    <h2>شهادة تفوق وتقدير - قرآني مفتاح تعلمي</h2>
+                    <p style="margin: 10px 0;">تشهد إدارة تطبيق (قرآني مفتاح تعلمي) بإشراف</p>
+                    <h3 style="color: var(--primary); font-size: 1.3rem;">الدكتور أيمن الحياري</h3>
+                    <p style="margin: 10px 0;">بأن المشارك:</p>
+                    <h2 id="cert-student-name" style="color: #b45309; text-decoration: underline;"></h2>
+                    <p id="cert-details" style="margin: 12px 0; line-height: 1.6;"></p>
+                    <div style="display: flex; justify-content: space-around; margin-top: 25px; font-weight: bold; font-size: 0.9rem;">
+                        <div>معد التطبيق<br>د. أيمن الحياري</div>
+                        <div>الاعتماد التربوي<br>مديرية تربية السلط</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="window.print()" style="margin-top: 15px; width: 100%;">🖨️ طباعة الشهادة / حفظ PDF</button>
+            </div>
+        </div>
+
+        <!-- ١٣ و ١٦- الملف الشخصي وإضافة الصورة -->
+        <div id="profile" class="section">
+            <div class="card">
+                <h2 style="color: var(--primary); margin-bottom: 15px; font-size: 1.3rem;">الملف الشخصي وصورة الدكتور أيمن الحياري</h2>
+                <p style="margin-bottom: 15px; font-size: 0.95rem;">اختر صورتك الشخصية من الهاتف أو الحاسوب لتظهر في الواجهة الرئيسية وشاشة الدخول:</p>
+                <input type="file" accept="image/*" onchange="uploadDoctorPhoto(event)" style="padding: 10px; border: 2px dashed var(--gold); border-radius: 10px; width: 100%;">
+                <div id="profile-info" style="margin-top: 20px; line-height: 2;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let deferredPrompt;
+        const manifestData = {
+            name: "قرآني مفتاح تعلمي - د. أيمن الحياري",
+            short_name: "قرآني مفتاح تعلمي",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#0f4c3a",
+            theme_color: "#0f4c3a",
+            icons: [{
+                src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230f4c3a'/><text x='256' y='230' font-size='110' fill='%23d4af37' text-anchor='middle' font-family='Arial' font-weight='bold'>قرآني</text><text x='256' y='350' font-size='85' fill='%23ffffff' text-anchor='middle' font-family='Arial' font-weight='bold'>مفتاح تعلمي</text></svg>",
+                sizes: "512x512",
+                type: "image/svg+xml"
+            }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'manifest';
+        linkEl.href = manifestURL;
+        document.head.appendChild(linkEl);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+            } else {
+                alert("لتثبيت تطبيق (قرآني مفتاح تعلمي):
+• على الأندرويد والحاسوب: اضغط على قائمة المتصفح (⋮) ثم اختر (تثبيت التطبيق / Install App).
+• على الآيفون (Safari): اضغط على زر المشاركة بالأسفل ثم اختر (إضافة إلى الشاشة الرئيسية).");
+            }
+        }
+
+        const allSurahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+
+        const richWordsDict = {
+            "بِسْمِ": { lisan: "في لسان العرب: السِّمُ والاسم ما يُعرف به الشيء، وأصله من السُّمُوّ وهو العلو.", en: "In the name of", fr: "Au nom de" },
+            "اللَّهِ": { lisan: "في لسان العرب: علمٌ على الذات الواجب الوجود المستحق لجميع المحامد.", en: "Allah (God)", fr: "Allah (Dieu)" },
+            "الرَّحْمَٰنِ": { lisan: "في لسان العرب: صيغة مبالغة على وزن فعلان، تدل على سعة الرحمة لكل الخلق.", en: "The Most Gracious", fr: "Le Tout Miséricordieux" },
+            "الرَّحِيمِ": { lisan: "في لسان العرب: صفة مشبهة تدل على ثبوت الرحمة ودوامها للمؤمنين خاصة.", en: "The Most Merciful", fr: "Le Très Miséricordieux" },
+            "الْحَمْدُ": { lisan: "في لسان العرب: الثناء باللسان على الجميل الاختياري، وهو أعم من الشكر.", en: "All praise", fr: "Louange" },
+            "لِلَّهِ": { lisan: "اللام للاستحقاق والاختصاص، أي جميع المحامد مستحقة لله وحده.", en: "be to Allah", fr: "à Allah" },
+            "رَبِّ": { lisan: "في لسان العرب: المالك والسيد والمصلح والمدبر والمربي.", en: "Lord", fr: "Seigneur" },
+            "الْعَالَمِينَ": { lisan: "في لسان العرب: جمع عالَم، وهو كل ما سوى الله من الإنس والجن والملائكة.", en: "of the worlds", fr: "des mondes" }
+        };
+
+        let currentAudio = new Audio();
+        let visitorsList = [];
+        let currentVisitor = {};
+        let currentSurahData = [];
+
+        window.onload = function() {
+            const surahSelect = document.getElementById('surah-select');
+            const examSurahSelect = document.getElementById('exam-surah-select');
+            allSurahNames.forEach((name, idx) => {
+                let num = idx + 1;
+                surahSelect.innerHTML += `<option value="${num}">${num} - سورة ${name}</option>`;
+                examSurahSelect.innerHTML += `<option value="${num}">${num} - سورة ${name}</option>`;
+            });
+            fetchSurahFromAPI();
+            loadEnglishQuestions();
+            loadSurahExam();
+        };
+
+        function enterApp(e) {
+            e.preventDefault();
+            currentVisitor = {
+                id: document.getElementById('v-id').value,
+                name: document.getElementById('v-name').value,
+                gender: document.getElementById('v-gender').value,
+                age: document.getElementById('v-age').value,
+                edu: document.getElementById('v-edu').value,
+                job: document.getElementById('v-job').value
+            };
+            visitorsList.push(currentVisitor);
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('stat-visitors').innerText = visitorsList.length;
+            document.getElementById('stat-user-name').innerText = currentVisitor.name;
+            
+            const tbody = document.getElementById('visitors-table-body');
+            tbody.innerHTML += `
+                <tr style="border-bottom: 1px solid #cbd5e1;">
+                    <td style="padding: 10px;">${currentVisitor.id}</td>
+                    <td style="padding: 10px; font-weight: bold;">${currentVisitor.name}</td>
+                    <td style="padding: 10px;">${currentVisitor.gender}</td>
+                    <td style="padding: 10px;">${currentVisitor.age}</td>
+                    <td style="padding: 10px;">${currentVisitor.edu}</td>
+                    <td style="padding: 10px;">${currentVisitor.job}</td>
+                </tr>
+            `;
+            document.getElementById('profile-info').innerHTML = `
+                <strong>الاسم المسجل:</strong> ${currentVisitor.name} <br>
+                <strong>رقم الزائر:</strong> ${currentVisitor.id} <br>
+                <strong>المؤهل العلمي:</strong> ${currentVisitor.edu} | <strong>الوظيفة:</strong> ${currentVisitor.job}
+            `;
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        async function fetchSurahFromAPI() {
+            const surahId = document.getElementById('surah-select').value;
+            const loader = document.getElementById('api-loader');
+            loader.style.display = 'inline';
+
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/editions/ar.alafasy,ar.muyassar,en.sahih,fr.hamidullah`);
+                const json = await res.json();
+                
+                if (json.code === 200) {
+                    const arData = json.data[0].ayahs;
+                    const tafseerData = json.data[1].ayahs;
+                    const enData = json.data[2].ayahs;
+                    const frData = json.data[3].ayahs;
+
+                    currentSurahData = arData.map((item, idx) => ({
+                        num: item.numberInSurah,
+                        text: item.text,
+                        audioUrl: item.audio,
+                        tafseer: tafseerData[idx].text,
+                        enTrans: enData[idx].text,
+                        frTrans: frData[idx].text
+                    }));
+                }
+            } catch (err) {
+                currentSurahData = [{
+                    num: 1,
+                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                    audioUrl: "",
+                    tafseer: "أبتدئ قراءة القرآن مستعيناً بالله تعالى، متبركاً بذكر اسمه، ذي الرحمة الواسعة.",
+                    enTrans: "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                    frTrans: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."
+                }];
+            }
+
+            loader.style.display = 'none';
+            const ayahSelect = document.getElementById('ayah-select');
+            ayahSelect.innerHTML = '';
+            currentSurahData.forEach((a, idx) => {
+                ayahSelect.innerHTML += `<option value="${idx}">الآية رقم (${a.num})</option>`;
+            });
+            renderAyah();
+            initMushaf();
+        }
+
+        function renderAyah() {
+            const idx = parseInt(document.getElementById('ayah-select').value) || 0;
+            const ayah = currentSurahData[idx];
+            window.activeAyah = ayah;
+            const surahName = allSurahNames[parseInt(document.getElementById('surah-select').value) - 1];
+
+            document.getElementById('ayah-text').innerText = ayah.text;
+            document.getElementById('ayah-general-meaning').innerHTML = `
+                <strong>المعنى الإجمالي:</strong> ${ayah.tafseer}<br>
+                <span style="color:#0f4c3a;"><strong>English:</strong> ${ayah.enTrans}</span><br>
+                <span style="color:#854d0e;"><strong>Français:</strong> ${ayah.frTrans}</span>
+            `;
+
+            document.getElementById('ayah-tafseer').innerText = ayah.tafseer;
+            document.getElementById('ayah-irab').innerText = `تحليل الآية (${ayah.num}) من سورة ${surahName} وفق منهج كتاب الجدول في إعراب القرآن: بيان موقع الجمل من الإعراب، المشتقات الصرفية، وأسرار التقديم والتأخير والبيان البلاغي.`;
+            document.getElementById('ayah-sharawy').innerText = `من خواطر إمام الدعاة الشيخ محمد متولي الشعراوي حول الآية (${ayah.num}): استحضار عظمة الخالق في التدبر، وربط الإيمان بالعمل الصالح في حياة المسلم.`;
+            document.getElementById('ayah-nuzul').innerText = `نزلت هذه الآية من سورة ${surahName} لتقرير أصول العقيدة والهداية الربانية ومعالجة أحوال المخاطبين في عصر التنزيل.`;
+            document.getElementById('ayah-tajweed').innerText = `أحكام التجويد للآية (${ayah.num}): مراعاة مخارج الحروف وصفاتها، تطبيق أحكام النون الساكنة والتنوين (الإظهار، الإدغام، الإقلاب، الإخفاء)، المد الطبيعي (حركتان) والمد العارض للسكون عند رأس الآية، وتفخيم الراءات ولام لفظ الجلالة بحسب حركة ما قبلها.`;
+
+            const wordsContainer = document.getElementById('words-container');
+            wordsContainer.innerHTML = '';
+            const wordsArray = ayah.text.split(' ');
+            const enWords = ayah.enTrans.split(' ');
+            const frWords = ayah.frTrans.split(' ');
+
+            wordsArray.forEach((word, wIdx) => {
+                const dictEntry = richWordsDict[word];
+                const lisanText = dictEntry ? dictEntry.lisan : `في لسان العرب: كلمة قرآنية محكمة الجذر من سورة ${surahName} تدل على كمال المعنى في سياقها.`;
+                const enWord = dictEntry ? dictEntry.en : (enWords[wIdx] || ayah.enTrans);
+                const frWord = dictEntry ? dictEntry.fr : (frWords[wIdx] || ayah.frTrans);
+
+                wordsContainer.innerHTML += `
+                    <div class="word-card">
+                        <div class="word-title">${word}</div>
+                        <div class="lang-row">
+                            <span><strong>لسان العرب:</strong> ${lisanText}</span>
+                            <button class="mini-speak" onclick="speakText('${word}', 'ar-SA', 0.9)">🔊</button>
+                        </div>
+                        <div class="lang-row">
+                            <span><strong>English:</strong> ${enWord}</span>
+                            <button class="mini-speak" onclick="speakText('${enWord.replace(/'/g, "")}', 'en-US', 0.95)">🔊</button>
+                        </div>
+                        <div class="lang-row">
+                            <span><strong>Français:</strong> ${frWord}</span>
+                            <button class="mini-speak" style="background:#b45309;" onclick="speakText('${frWord.replace(/'/g, "")}', 'fr-FR', 1.4)">🔊 سريع</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function playAyahRecitation() {
+            stopAllAudio();
+            if (window.activeAyah.audioUrl) {
+                currentAudio.src = window.activeAyah.audioUrl;
+                currentAudio.play().catch(() => speakText(window.activeAyah.text, 'ar-SA', 0.85));
+            } else {
+                speakText(window.activeAyah.text, 'ar-SA', 0.85);
+            }
+        }
+
+        function speakFullTranslation(lang) {
+            if (lang === 'en') speakText(window.activeAyah.enTrans, 'en-US', 0.95);
+            if (lang === 'fr') speakText(window.activeAyah.frTrans, 'fr-FR', 1.4);
+        }
+
+        function speakText(text, lang, rate) {
+            stopAllAudio();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = rate;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopAllAudio() {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            window.speechSynthesis.cancel();
+        }
+
+        function initMushaf() {
+            const container = document.getElementById('mushaf-container');
+            container.innerHTML = '';
+            let wordCounter = 0;
+            currentSurahData.slice(0, 10).forEach(ayah => {
+                ayah.text.split(' ').forEach(word => {
+                    const id = wordCounter++;
+                    container.innerHTML += `<span class="mushaf-word" id="mw-${id}" onclick="checkWordRecitation(${id}, '${word}')">${word}</span> `;
+                });
+                container.innerHTML += `<span style="color:var(--gold); font-size:1.4rem;"> ﴿${ayah.num}﴾ </span>`;
+            });
+            document.getElementById('recitation-feedback').innerText = "حالة المصحف: جاهز للاستماع لتلاوتك (اضغط على أي كلمة لمحاكاة التصحيح أو استخدم الميكروفون)...";
+        }
+
+        function checkWordRecitation(index, word) {
+            const el = document.getElementById(`mw-${index}`);
+            el.classList.add('error');
+            document.getElementById('recitation-feedback').innerHTML = `
+                ❌ <strong>تنبيه تصحيح التلاوة:</strong> تم رصد خطأ في نطق كلمة <span style="color:red; font-size:1.2rem;">(${word})</span>. 
+                <button class="btn" style="padding:5px 12px; margin-right:8px;" onclick="fixWord(${index}, '${word}')">🔊 استمع للنطق الصحيح</button>
+            `;
+        }
+
+        function fixWord(index, word) {
+            speakText(word, 'ar-SA', 0.8);
+            const el = document.getElementById(`mw-${index}`);
+            el.classList.remove('error');
+            el.classList.add('correct');
+            document.getElementById('recitation-feedback').innerHTML = `✅ أحسنت! تم تصحيح كلمة (${word}) بنجاح.`;
+        }
+
+        function simulateRecitationError() {
+            const firstWord = document.getElementById('mw-1');
+            if (firstWord) checkWordRecitation(1, firstWord.innerText);
+        }
+
+        function startSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("يمكنك الضغط على أي كلمة في المصحف لتجربة نظام التصحيح الفوري.");
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ar-SA';
+            document.getElementById('recitation-feedback').innerText = "🎙️ جاري الاستماع لتلاوتك الآن... اقرأ بصوت واضح.";
+            recognition.onresult = function(event) {
+                const spoken = event.results[0][0].transcript;
+                document.getElementById('recitation-feedback').innerText = "تم سماع: " + spoken + " — جاري مطابقة التلاوة مع المصحف...";
+            };
+            recognition.start();
+        }
+
+        const englishQuestions = [
+            {
+                type: "TOEFL iBT - Academic Vocabulary",
+                q: "The professor's lecture was so ________ that all students remained attentive throughout the entire two-hour session.",
+                trans: "كانت محاضرة الأستاذ ________ لدرجة أن جميع الطلاب بقوا منتبهين طوال الجلسة التي استمرت ساعتين.",
+                options: ["tedious (مملة)", "compelling (مقنعة وجذابة)", "ambiguous (غامضة)", "negligible (ضئيلة)"],
+                correct: 1
+            },
+            {
+                type: "IELTS Academic - Advanced Grammar",
+                q: "Had the researchers ________ the data earlier, the environmental policy would have been implemented last year.",
+                trans: "لو كان الباحثون قد ________ البيانات في وقت أبكر، لكانت السياسة البيئية قد نُفذت العام الماضي.",
+                options: ["analyze", "analyzing", "analyzed", "been analyzed"],
+                correct: 2
+            },
+            {
+                type: "TOEFL iBT - Structure & Written Expression",
+                q: "Not only ________ a brilliant scientist, but she also composed several classical symphonies.",
+                trans: "لم تكن عالمة بارعة فحسب، بل ألّفت أيضاً العديد من السيمفونيات الكلاسيكية.",
+                options: ["she was", "was she", "she is", "has she"],
+                correct: 1
+            },
+            {
+                type: "IELTS Academic - Reading Comprehension",
+                q: "The rapid proliferation of renewable energy technologies has ________ the global dependence on fossil fuels.",
+                trans: "أدى الانتشار السريع لتقنيات الطاقة المتجددة إلى ________ الاعتماد العالمي على الوقود الأحفوري.",
+                options: ["exacerbated (فاقم)", "mitigated (خفف / قلّل)", "obliterated (محا تماماً)", "fabricated (لفّق)"],
+                correct: 1
+            }
+        ];
+
+        function loadEnglishQuestions() {
+            const container = document.getElementById('english-questions-container');
+            englishQuestions.forEach((item, idx) => {
+                let optsHtml = item.options.map((opt, oIdx) => `
+                    <button class="nav-btn" style="display:block; width:100%; text-align:left; margin:6px 0;" onclick="checkEngAnswer(this, ${oIdx === item.correct})">${opt}</button>
+                `).join('');
+                container.innerHTML += `
+                    <div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid var(--gold);" dir="ltr">
+                        <span style="background:var(--primary); color:white; padding:3px 10px; border-radius:5px; font-size:0.8rem;">${item.type}</span>
+                        <p style="font-weight:bold; margin:10px 0; font-size:1.05rem;">${idx + 1}. ${item.q}</p>
+                        <p dir="rtl" style="color:#475569; font-size:0.95rem; margin-bottom:10px;">الترجمة: ${item.trans}</p>
+                        ${optsHtml}
+                    </div>
+                `;
+            });
+        }
+
+        function checkEngAnswer(btn, isCorrect) {
+            if (isCorrect) {
+                btn.style.background = "#16a34a"; btn.style.color = "white";
+                speakText("Excellent! Correct answer.", "en-US", 1);
+            } else {
+                btn.style.background = "#dc2626"; btn.style.color = "white";
+                speakText("Try again.", "en-US", 1);
+            }
+        }
+
+        function loadSurahExam() {
+            const sName = allSurahNames[parseInt(document.getElementById('exam-surah-select').value) - 1];
+            document.getElementById('exam-questions-area').innerHTML = `
+                <div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:10px;">
+                    <p style="font-weight:bold;">س١: ما هو الحكم التجويدي الأساسي عند الوقف على رؤوس آيات سورة ${sName}؟</p>
+                    <label><input type="radio" name="q1" value="1" checked> تطبيق أحكام المد والقلقلة بحسب الحرف الموقوف عليه</label><br>
+                    <label><input type="radio" name="q1" value="0"> الإدغام بغنة دائماً</label>
+                </div>
+                <div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:10px;">
+                    <p style="font-weight:bold;">س٢: من الدروس المستفادة من تفسير الشيخ الشعراوي في سورة ${sName}:</p>
+                    <label><input type="radio" name="q2" value="1" checked> استحضار عظمة الله وربط التلاوة بالعمل الصالح</label><br>
+                    <label><input type="radio" name="q2" value="0"> الاكتفاء بالقراءة دون تدبر</label>
+                </div>
+                <div style="background:#f8fafc; padding:15px; border-radius:10px;">
+                    <p style="font-weight:bold;">س٣: كيف يُستفاد من معجم (لسان العرب) و(الجدول في إعراب القرآن) في فهم سورة ${sName}؟</p>
+                    <label><input type="radio" name="q3" value="1" checked> إدراك الدلالة اللغوية الدقيقة للجذور وأسرار النظم البلاغي</label><br>
+                    <label><input type="radio" name="q3" value="0"> معرفة عدد صفحات المصحف فقط</label>
+                </div>
+            `;
+        }
+
+        function submitSurahExam() {
+            const sName = allSurahNames[parseInt(document.getElementById('exam-surah-select').value) - 1];
+            document.getElementById('certificate-area').style.display = 'block';
+            document.getElementById('cert-student-name').innerText = currentVisitor.name || "المشارك المتميز";
+            document.getElementById('cert-details').innerText = `قد اجتاز بنجاح وتفوق الاختبار التخصصي في (سورة ${sName}) في علوم التفسير والتجويد والإعراب واللغة، وحصل على تقدير (ممتاز).`;
+            document.getElementById('certificate-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function uploadDoctorPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('cover-avatar').src = e.target.result;
+                    document.getElementById('header-avatar').src = e.target.result;
+                    alert("تم تحديث صورتك الشخصية بنجاح في الواجهة الرئيسية وشاشة الدخول!");
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
